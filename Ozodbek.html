@@ -1,0 +1,358 @@
+V<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ozodbek Saidov</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --text: #f0eee8;
+      --muted: #7a7880;
+      --tg: #229ED9;
+      --ig-start: #f09433;
+      --ig-end: #bc1888;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #c9a84c, transparent 70%);
+      top: -100px; left: -100px;
+      animation: drift1 12s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #229ED9, transparent 70%);
+      bottom: -80px; right: -80px;
+      animation: drift2 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { to { transform: translate(60px, 80px); } }
+    @keyframes drift2 { to { transform: translate(-60px, -60px); } }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.08);
+      animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Decorative top line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Gold shimmer background texture */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #7a5c20 50%, var(--gold-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 34px; font-weight: 900;
+      color: #0a0a0f;
+      position: relative;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.25), 0 8px 32px rgba(201,168,76,0.2);
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      animation: spin 10s linear infinite;
+      border-top-color: var(--gold);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Name & title */
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeUp 0.7s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .tagline {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      font-weight: 400;
+      animation: fadeUp 0.7s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.4s both;
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .link-btn:active { transform: translateY(-1px); }
+
+    /* Telegram */
+    .link-btn.tg { border-color: rgba(34,158,217,0.25); }
+    .link-btn.tg::before { background: linear-gradient(135deg, rgba(34,158,217,0.12), transparent); }
+    .link-btn.tg:hover { border-color: rgba(34,158,217,0.5); background: rgba(34,158,217,0.08); }
+    .link-btn.tg:hover::before { opacity: 1; }
+
+    /* Instagram */
+    .link-btn.ig { border-color: rgba(240,148,51,0.2); }
+    .link-btn.ig::before { background: linear-gradient(135deg, rgba(240,148,51,0.1), rgba(188,24,136,0.1)); }
+    .link-btn.ig:hover { border-color: rgba(240,148,51,0.45); background: rgba(188,24,136,0.07); }
+    .link-btn.ig:hover::before { opacity: 1; }
+
+    /* Phone */
+    .link-btn.phone { border-color: rgba(201,168,76,0.25); }
+    .link-btn.phone::before { background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent); }
+    .link-btn.phone:hover { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.07); }
+    .link-btn.phone:hover::before { opacity: 1; }
+
+    .link-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .link-btn.tg .link-icon { background: rgba(34,158,217,0.15); color: var(--tg); }
+    .link-btn.ig .link-icon {
+      background: linear-gradient(135deg, rgba(240,148,51,0.2), rgba(188,24,136,0.2));
+    }
+    .link-btn.phone .link-icon { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .link-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+    }
+    .link-value {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+    }
+    .link-btn.tg .link-value { color: #6dcff6; }
+    .link-btn.ig .link-value { background: linear-gradient(90deg, var(--ig-start), var(--ig-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .link-btn.phone .link-value { color: var(--gold-light); }
+
+    .link-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 16px;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .link-btn:hover .link-arrow { transform: translateX(4px); color: var(--text); }
+
+    /* Stagger animation for buttons */
+    .link-btn:nth-child(1) { animation: fadeUp 0.6s 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+    .link-btn:nth-child(2) { animation: fadeUp 0.6s 0.55s cubic-bezier(0.16,1,0.3,1) both; }
+    .link-btn:nth-child(3) { animation: fadeUp 0.6s 0.65s cubic-bezier(0.16,1,0.3,1) both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: rgba(122,120,128,0.5);
+      letter-spacing: 0.5px;
+      animation: fadeUp 0.6s 0.75s both;
+    }
+
+    /* Instagram SVG icon */
+    .ig-svg { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="avatar-wrap">
+        <div class="avatar">OS</div>
+      </div>
+
+      <h1 class="name">Ozodbek Saidov</h1>
+      <p class="tagline">Bog'lanish uchun</p>
+
+      <hr class="divider" />
+
+      <div class="links">
+
+        <!-- Telegram -->
+        <a class="link-btn tg" href="https://t.me/saidovozodbek" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.16 13.26l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.461c.537-.194 1.006.131.978.3z"/>
+            </svg>
+          </div>
+          <div class="link-info">
+            <span class="link-label">Telegram</span>
+            <span class="link-value">@saidovozodbek</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+        <!-- Instagram -->
+        <a class="link-btn ig" href="https://instagram.com/0zodbek.saidov" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg class="ig-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f09433"/>
+                  <stop offset="50%" stop-color="#e6683c"/>
+                  <stop offset="75%" stop-color="#dc2743"/>
+                  <stop offset="100%" stop-color="#bc1888"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#igGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div class="link-info">
+            <span class="link-label">Instagram</span>
+            <span class="link-value">@0zodbek.saidov</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+        <!-- Phone -->
+        <a class="link-btn phone" href="tel:+998952653050">
+          <div class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </div>
+          <div class="link-info">
+            <span class="link-label">Telefon</span>
+            <span class="link-value">+998 95 265 30 50</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+
+    <p class="footer">© 2025 Ozodbek Saidov</p>
+  </div>
+</body>
+</html>
